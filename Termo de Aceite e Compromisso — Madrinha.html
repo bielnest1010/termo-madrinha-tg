@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termo de Aceite e Compromisso da Madrinha | T&amp;G</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Montserrat e Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        script: ['"Great Vibes"', 'cursive']
+                    },
+                    colors: {
+                        marsala: {
+                            DEFAULT: '#6B1D2A',
+                            dark: '#4F141E',
+                            light: '#7A2332',
+                            soft: '#F8EFF1'
+                        },
+                        gold: {
+                            DEFAULT: '#C2A878',
+                            light: '#DFCFAF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Paleta exclusiva da Madrinha: Vinho / Marsala + Marfim + Dourado Suave */
+        :root {
+            --accent: #6B1D2A;          /* Vinho / Marsala principal */
+            --accent-dark: #4F141E;     /* Vinho profundo */
+            --accent-light: #7A2332;    /* Marsala intermediário */
+            --accent-soft: #F8EFF1;     /* Fundo suave rosado/marsala */
+            --detail: #C2A878;          /* Dourado suave */
+            --detail-light: #DFCFAF;    /* Dourado claro para bordas */
+            --bg-page: #F9F6F2;         /* Fundo off-white / marfim */
+            --bg-paper: #FDFBF8;        /* Papelaria fina */
+            --ink: #2C2627;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Papelaria fina com moldura dupla clássica */
+        .certificate-paper {
+            background-color: var(--bg-paper);
+            box-shadow: 0 18px 48px rgba(107, 29, 42, 0.08), 0 3px 10px rgba(107, 29, 42, 0.04);
+        }
+
+        .double-border {
+            border: 1.5px solid var(--detail);
+            padding: 6px;
+        }
+
+        .double-border-inner {
+            border: 0.75px solid var(--detail-light);
+        }
+
+        /* Radio button customizado em Vinho / Marsala */
+        .custom-radio {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--detail);
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            display: inline-grid;
+            place-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .custom-radio::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            background-color: var(--accent);
+        }
+
+        .custom-radio:checked {
+            border-color: var(--accent);
+        }
+
+        .custom-radio:checked::before {
+            transform: scale(1);
+        }
+
+        #signature-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* Otimização para impressão em 1 página A4 limpa */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .certificate-paper {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background-color: #FFFFFF !important;
+            }
+            .double-border-inner {
+                padding: 20px 26px !important;
+            }
+            #signature-canvas {
+                height: 76px !important;
+                background-color: #FFFFFF !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-5 px-3 sm:py-9 sm:px-6 font-sans flex flex-col items-center">
+
+    <!-- Barra Superior Discreta: Botão Imprimir / Salvar PDF -->
+    <div class="no-print w-full max-w-[794px] mb-4 flex items-center justify-end">
+        <button type="button" onclick="window.print()"
+            class="px-3.5 py-2 rounded-lg text-xs font-medium bg-white border border-gold-light text-stone-700 hover:border-marsala hover:text-marsala transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Imprimir / Salvar PDF
+        </button>
+    </div>
+
+    <!-- Documento Principal / Papelaria Fina -->
+    <main class="certificate-paper w-full max-w-[794px] rounded-sm p-2 sm:p-3.5">
+        <div class="double-border rounded-sm">
+            <div class="double-border-inner px-5 py-7 sm:px-11 sm:py-10 flex flex-col items-center">
+
+                <!-- Monograma T&G -->
+                <div class="mb-4 flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full border border-gold flex items-center justify-center relative bg-white/85">
+                        <div class="absolute inset-1 rounded-full border border-gold-light"></div>
+                        <span class="font-serif text-3xl tracking-wider text-marsala font-medium select-none">
+                            T<span class="text-gold text-2xl mx-0.5 italic">&amp;</span>G
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Versículo -->
+                <p class="font-serif italic text-base sm:text-[17px] text-stone-600 text-center max-w-xl leading-relaxed mb-5">
+                    “Assim, eles já não são dois, mas sim uma só carne. Portanto, o que Deus uniu, ninguém separe.”
+                    <span class="block not-italic text-[11px] tracking-[0.16em] uppercase text-marsala mt-1 font-sans font-medium">— Mateus 19:6</span>
+                </p>
+
+                <!-- Título e Subtítulo -->
+                <h1 class="font-serif text-2xl sm:text-3xl md:text-[32px] font-semibold tracking-[0.1em] text-marsala-dark text-center uppercase leading-tight">
+                    Termo de Aceite e Compromisso da Madrinha
+                </h1>
+                <p class="text-[11px] uppercase tracking-[0.22em] font-medium text-gold mt-1.5">
+                    Edição Exclusiva &bull; Madrinha
+                </p>
+
+                <!-- Linha divisória sutil -->
+                <div class="w-24 h-[1px] bg-marsala opacity-35 my-4"></div>
+
+                <!-- Corpo do Contrato -->
+                <div class="w-full text-[13px] sm:text-[13.5px] leading-[1.78] text-stone-700 text-justify font-light space-y-4">
+                    <p>
+                        Pelo presente instrumento particular, de um lado os noivos
+                        <strong class="font-semibold text-stone-900">Tamires Alves dos Santos</strong> e
+                        <strong class="font-semibold text-stone-900">Gabriel Rodrigues Nestor</strong>,
+                        e de outro lado a convidada de honra abaixo assinada, têm entre si justo e contratado o seguinte:
+                    </p>
+
+                    <div class="space-y-3.5">
+                        <!-- Cláusula 1ª -->
+                        <p>
+                            <span class="font-serif font-bold text-[15px] tracking-wide text-marsala uppercase">Cláusula 1ª — Do Objeto:</span>
+                            Fica oficialmente formalizado o convite para exercer o cargo vitalício de
+                            <strong class="font-semibold text-stone-900">Madrinha</strong>
+                            no casamento dos contratantes, a realizar-se no sábado,
+                            <strong class="font-semibold text-stone-900">20 de novembro de 2027, às 15h30</strong>,
+                            no <strong class="font-semibold text-stone-900">Espaço Alecrim, em Jundiaí – SP</strong>.
+                        </p>
+
+                        <!-- Cláusula 2ª com amostras de cor -->
+                        <div>
+                            <p class="mb-2">
+                                <span class="font-serif font-bold text-[15px] tracking-wide text-marsala uppercase">Cláusula 2ª — Do Uniforme Oficial:</span>
+                                A contratada compromete-se a comparecer trajando rigorosamente o padrão da celebração:
+                                <strong class="font-medium text-stone-900">Vestido longo na paleta vinho / marsala.</strong>
+                            </p>
+                            <!-- Swatches / Amostras de Cor -->
+                            <div class="flex flex-wrap items-center gap-4 p-3 rounded-lg bg-marsala-soft border border-gold-light">
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-block w-5 h-5 rounded-full border-2 border-white shadow-sm shrink-0" style="background-color: #6B1D2A;" title="Vinho Profundo"></span>
+                                    <span class="text-[12px] font-medium text-stone-700">Vinho</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-block w-5 h-5 rounded-full border-2 border-white shadow-sm shrink-0" style="background-color: #7A2332;" title="Marsala"></span>
+                                    <span class="text-[12px] font-medium text-stone-700">Marsala</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-block w-5 h-5 rounded-full border-2 border-white shadow-sm shrink-0" style="background-color: #C2A878;" title="Detalhes dourados suaves"></span>
+                                    <span class="text-[12px] font-medium text-stone-700">Dourado suave (detalhes)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cláusula 3ª -->
+                        <div>
+                            <p class="mb-1">
+                                <span class="font-serif font-bold text-[15px] tracking-wide text-marsala uppercase">Cláusula 3ª — Das Obrigações:</span>
+                                Constituem deveres irrevogáveis da madrinha:
+                            </p>
+                            <ol class="list-decimal list-inside space-y-1 pl-2 sm:pl-4 text-stone-700">
+                                <li>Chegar com antecedência para o alinhamento das fotos e não deixar os noivos esperando.</li>
+                                <li>Oferecer apoio emocional, conselhos sinceros e boa energia durante a preparação e por toda a vida a dois.</li>
+                                <li>Aproveitar a festa ao máximo e manter o sorriso nas fotos oficiais.</li>
+                            </ol>
+                        </div>
+
+                        <!-- Cláusula 4ª -->
+                        <p>
+                            <span class="font-serif font-bold text-[15px] tracking-wide text-marsala uppercase">Cláusula 4ª — Da Confirmação:</span>
+                            Ao assinar este termo, a contratada declara que aceita a missão e ingressará no grupo oficial das Madrinhas no WhatsApp para alinhamentos e novidades.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Campos Interativos: Nome e Opção de Aceite -->
+                <div class="w-full mt-6 pt-5 pb-4 px-4 sm:px-6 rounded-lg border border-gold-light bg-marsala-soft space-y-4">
+                    <div>
+                        <label for="input-nome" class="block text-[11px] uppercase tracking-[0.14em] font-semibold text-marsala mb-1.5">
+                            Nome completo da Madrinha
+                        </label>
+                        <input type="text" id="input-nome" placeholder="Digite seu nome completo"
+                            class="w-full bg-white border border-gold-light rounded-md px-3 py-2 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-marsala transition-colors">
+                    </div>
+
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.14em] font-semibold text-marsala mb-2">
+                            Manifestação de Aceite
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-7 text-[13px] text-stone-800">
+                            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="radio" name="aceite" value="coracao" class="custom-radio">
+                                <span>Aceito com todo o coração</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="radio" name="aceite" value="sem-recusa" class="custom-radio">
+                                <span>Aceito <span class="text-stone-500 italic">(não há opção de recusar)</span></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data e Local -->
+                <div class="w-full mt-5 text-center text-[12.5px] text-stone-600">
+                    Jundiaí – SP, <span id="data-atual" class="font-medium text-stone-800"></span>.
+                </div>
+
+                <!-- Área de Assinaturas -->
+                <div class="w-full mt-5 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 items-end">
+                    <!-- Assinatura Digital da Madrinha -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full relative">
+                            <canvas id="signature-canvas" class="w-full h-24 rounded-md bg-white border border-dashed border-gold"></canvas>
+                            <span id="signature-placeholder" class="no-print pointer-events-none absolute inset-0 flex items-center justify-center text-[10.5px] uppercase tracking-widest text-stone-400 select-none">
+                                Assine aqui (mouse ou dedo)
+                            </span>
+                            <button type="button" onclick="clearSignature()"
+                                class="no-print absolute top-1.5 right-1.5 text-[10px] font-medium text-stone-600 hover:text-marsala-dark bg-white/95 px-2 py-0.5 rounded border border-gold-light transition-colors cursor-pointer">
+                                Limpar
+                            </button>
+                        </div>
+                        <div class="w-full border-t border-gold pt-1.5 mt-1 text-center">
+                            <p class="text-[11px] text-stone-600 uppercase tracking-wider font-medium">Assinatura da Madrinha</p>
+                        </div>
+                    </div>
+
+                    <!-- Assinatura dos Noivos -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full h-24 flex items-end justify-center pb-1.5 select-none">
+                            <span class="font-script text-[29px] text-marsala leading-none">
+                                Tamires &amp; Gabriel
+                            </span>
+                        </div>
+                        <div class="w-full border-t border-gold pt-1.5 mt-1 text-center">
+                            <p class="text-[11px] font-medium text-stone-800">Tamires Alves dos Santos &amp; Gabriel Rodrigues Nestor</p>
+                            <p class="text-[10.5px] text-stone-500 uppercase tracking-wider mt-0.5">Os Noivos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aviso de validação e Botão Principal -->
+                <div class="no-print w-full mt-7 flex flex-col items-center gap-3">
+                    <div id="validation-box" class="hidden w-full max-w-lg px-4 py-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs text-center font-medium"></div>
+
+                    <button type="button" onclick="handleConfirm()"
+                        class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-marsala hover:bg-marsala-dark text-white text-xs sm:text-[13px] font-semibold uppercase tracking-[0.08em] shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <span>Confirmar Aceite e Assinar</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé discreto -->
+    <footer class="no-print mt-5 text-center text-[11px] text-stone-500">
+        Monograma T&amp;G &bull; 20 de novembro de 2027 &bull; Espaço Alecrim, Jundiaí – SP
+    </footer>
+
+    <!-- Modal Comemorativo com Link Oficial do WhatsApp das Madrinhas -->
+    <div id="success-modal" class="no-print hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl border border-gold-light shadow-2xl p-6 sm:p-8 text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-marsala-soft flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-marsala" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-marsala-dark mb-2">
+                Aceite Confirmado!
+            </h2>
+            <p id="modal-message" class="text-sm text-stone-600 leading-relaxed mb-6">
+                Muito obrigado por aceitar ser nossa madrinha!
+            </p>
+            <a href="https://chat.whatsapp.com/BrnaPRmxZbM060mgFkWhbf?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-marsala hover:bg-marsala-dark text-white text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg transition-all mb-3">
+                <span>Entrar no Grupo das Madrinhas (WhatsApp)</span>
+            </a>
+            <button type="button" onclick="closeModal()"
+                class="w-full py-2 text-xs text-stone-500 hover:text-stone-800 transition-colors cursor-pointer">
+                Voltar ao contrato
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Canvas de Assinatura Digital ---
+        const canvas = document.getElementById('signature-canvas');
+        const ctx = canvas.getContext('2d');
+        const placeholder = document.getElementById('signature-placeholder');
+        let isDrawing = false;
+        let hasSignature = false;
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.scale(dpr, dpr);
+            ctx.strokeStyle = '#6B1D2A';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDrawing(e) {
+            if (e.cancelable) e.preventDefault();
+            isDrawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            if (!hasSignature) {
+                hasSignature = true;
+                placeholder.style.opacity = '0';
+                hideValidation();
+            }
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            if (e.cancelable) e.preventDefault();
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            ctx.closePath();
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSignature = false;
+            placeholder.style.opacity = '1';
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        window.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('touchstart', startDrawing, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        window.addEventListener('touchend', stopDrawing);
+
+        // --- Validação e Modal Comemorativo ---
+        function showValidation(msg) {
+            const box = document.getElementById('validation-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+        }
+
+        function hideValidation() {
+            document.getElementById('validation-box').classList.add('hidden');
+        }
+
+        function handleConfirm() {
+            const nome = document.getElementById('input-nome').value.trim();
+            const opcao = document.querySelector('input[name="aceite"]:checked');
+
+            if (!nome) {
+                showValidation('Por favor, preencha seu nome completo antes de confirmar.');
+                document.getElementById('input-nome').focus();
+                return;
+            }
+            if (!opcao) {
+                showValidation('Por favor, marque uma das opções de aceite.');
+                return;
+            }
+            if (!hasSignature) {
+                showValidation('Por favor, faça sua assinatura no quadro acima antes de confirmar.');
+                return;
+            }
+
+            hideValidation();
+            const modalMsg = document.getElementById('modal-message');
+            modalMsg.textContent = `Muito obrigado, ${nome}! Que alegria ter você como nossa madrinha no nosso grande dia. Agora é só clicar no botão abaixo para entrar no grupo oficial no WhatsApp.`;
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+
+        // --- Inicialização ---
+        window.addEventListener('load', () => {
+            const hoje = new Date();
+            const dataFormatada = hoje.toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById('data-atual').textContent = dataFormatada;
+            resizeCanvas();
+        });
+    </script>
+</body>
+</html>
